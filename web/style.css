@@ -42,6 +42,10 @@ h1 { margin: 0; font-size: 1.15rem; font-weight: 650; }
 .prompt-label { color: #ffc295; font-weight: 650; margin-right: .55em; }
 .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .actions > * { flex: 1 1 auto; }
+.archive-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 6px; font-size: .78rem; }
+.archive-controls label { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; }
+.archive-controls input { accent-color: #ffc295; }
+#archive-status { margin: 3px 0 0; font-size: .78rem; color: #ebd8ea; }
 button, select {
   font: inherit;
   min-height: 44px;

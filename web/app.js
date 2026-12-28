@@ -2,8 +2,23 @@ import { createVisual } from '/visual.js';
 import { EXAMPLES, DEMO_INTERVAL, demoVoice, exampleIndex } from '/demo.js';
 
 const byId = id => document.getElementById(id);
-const ui = Object.fromEntries(['scene','stage','fullscreen','viewer-actions','panel','actions','start','demo','mute','language','level','metrics','status','transcript','transcript-text','theme','prompt-label','prompt-text']
+const ui = Object.fromEntries(['scene','stage','fullscreen','viewer-actions','panel','actions','start','demo','mute','language','level','metrics','status','transcript','transcript-text','theme','prompt-label','prompt-text','archive-images','archive-status']
   .map(id => [id, byId(id)]));
+const archiveToggle = ui['archive-images'];
+const archivePreference = 'save-scenes';
+try {
+  const saved = localStorage.getItem(archivePreference);
+  archiveToggle.checked = saved === null ? archiveToggle.defaultChecked : saved === 'true';
+} catch {
+  archiveToggle.checked = archiveToggle.defaultChecked;
+}
+archiveToggle.addEventListener('change', () => {
+  try {
+    localStorage.setItem(archivePreference, String(archiveToggle.checked));
+  } catch {
+    // The switch still applies on this page if browser storage is unavailable.
+  }
+});
 const MODELS = { hu: 'hu-fi-et.tzf', en: 'en-ru-uk.tzf' };
 const BLOCK_MS = 40;
 const PAUSE_BLOCKS = Math.ceil(1200 / BLOCK_MS);
@@ -210,13 +225,22 @@ async function sendScene(current, text) {
   try {
     const english = await translate(current, text);
     if (session !== current) return;
+    const payload = {prompt: english};
+    if (archiveToggle.checked) {
+      payload.archive = {source_prompt: text, language: current.lang};
+    }
     const response = await fetch('/generate', {
       method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({prompt: english}), signal: current.cancel.signal,
+      body: JSON.stringify(payload), signal: current.cancel.signal,
     });
     if (!response.ok) {
       const result = await response.json();
       throw new Error(result.error);
+    }
+    if (session === current && payload.archive) {
+      const saved = response.headers.get('X-Scene-Archive') === 'saved';
+      ui['archive-status'].hidden = false;
+      ui['archive-status'].textContent = saved ? 'A kép és a prompt elmentve.' : 'A kép elkészült, a mentés sikertelen.';
     }
     const url = URL.createObjectURL(await response.blob());
     try {

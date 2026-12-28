@@ -36,6 +36,8 @@ Setup downloads about 0.9 GB from the upstream projects, verifies SHA-256 digest
 
 The Python server binds to loopback. The browser sends the translated prompt to the local image endpoint. Microphone samples and the live transcript are held in memory. Temporary generation files are removed from disk after the request. The image subprocess runs with Linux seccomp rules that deny socket creation and connection. The app does not load external resources during use. Browser microphone permissions are still required.
 
+Enable **Képek és promptok mentése** to keep finished images for later analysis. Saving is off by default and the browser remembers your choice. The switch applies when a request is sent. Each saved image has a `prompt.json` with the original prompt, exact model prompt, language and UTC timestamp. The server stores pairs under `captures/` on the same device. The archive excludes microphone audio and the full transcript. It stays on disk until you remove it.
+
 The prototype captures the microphone. Android Chrome was not able to capture another app’s internal audio in the tested setup. The one-step SDXS configuration delivers a finished 192 × 192 image. The canvas blend is a transition between finished images. End-to-end latency varies with speech, device load and model initialization. The latest fullscreen and mute flow was checked in automated tests. A live microphone retest of that version in Android Chrome is pending.
 
 See [the development notes in Hungarian](DEVELOPMENT.hu.md) for milestones and measurements.

@@ -7,10 +7,12 @@ from shutil import copyfileobj
 from threading import Lock
 
 from image_model import engine_ready, image_from_text
+from scene_archive import save_scene
 
 PORT = 8796
 JOB = Lock()
 ROOT = Path(__file__).resolve().parent
+CAPTURES = ROOT / "captures"
 TINY = ROOT / "assets" / "tinyasr"
 ASSETS = {"/": (ROOT / "web/index.html", "text/html; charset=utf-8"),
           "/style.css": (ROOT / "web/style.css", "text/css; charset=utf-8"),
@@ -45,13 +47,15 @@ class Handler(BaseHTTPRequestHandler):
                          "style-src 'self'; img-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; "
                          "base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("X-Voice-Visual", "0.10")
+        self.send_header("X-Voice-Visual", "0.12")
         super().end_headers()
 
-    def respond(self, status, content_type, length):
+    def respond(self, status, content_type, length, *, headers=()):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(length))
+        for name, value in headers:
+            self.send_header(name, value)
         self.send_header("Cache-Control", "public, max-age=3600" if self.path.startswith(("/demo/", "/ml/")) else "no-store")
         self.end_headers()
 
@@ -79,9 +83,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         self.serve_asset(True)
 
-    def write_bytes(self, status, content_type, data):
+    def write_bytes(self, status, content_type, data, *, headers=()):
         try:
-            self.respond(status, content_type, len(data))
+            self.respond(status, content_type, len(data), headers=headers)
             self.wfile.write(data)
         except (BrokenPipeError, ConnectionResetError):
             pass
@@ -96,11 +100,17 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if not 0 < length <= 2048:
+            if not 0 < length <= 8192:
                 raise ValueError()
-            prompt = json.loads(self.rfile.read(length))["prompt"]
+            payload = json.loads(self.rfile.read(length))
+            prompt = payload["prompt"]
             if not isinstance(prompt, str) or not 1 <= len(prompt.strip()) <= 500:
                 raise ValueError()
+            archive = payload.get("archive")
+            if archive is not None:
+                source_prompt, language = archive["source_prompt"], archive["language"]
+                if not isinstance(source_prompt, str) or not 1 <= len(source_prompt.strip()) <= 240 or language not in ("hu", "en"):
+                    raise ValueError()
         except (ValueError, KeyError, TypeError):
             self.error_json(400, "A képhez szöveges leírás kell.")
             return
@@ -108,13 +118,24 @@ class Handler(BaseHTTPRequestHandler):
             self.error_json(503, "A helyi képgenerátor még az előző képen dolgozik.")
             return
         try:
-            description = prompt.strip().rstrip(".!?")
+            description = prompt.strip().rstrip(".!?").replace("<", " ").replace(">", " ")
             description += ". Illustrated scene, clear subject and distinct silhouette."
             ready = engine_ready()
             if not ready:
                 self.error_json(503, "A helyi képgenerátor még nem elérhető.")
                 return
-            self.write_bytes(200, "image/png", image_from_text(description))
+            image = image_from_text(description)
+            headers = ()
+            if archive is not None:
+                saved = "unavailable"
+                if self.server.server_address[0] == "127.0.0.1":
+                    try:
+                        save_scene(CAPTURES, image, source_prompt, description, language)
+                        saved = "saved"
+                    except (OSError, UnicodeError):
+                        saved = "failed"
+                headers = (("X-Scene-Archive", saved),)
+            self.write_bytes(200, "image/png", image, headers=headers)
         except (OSError, ValueError, subprocess.SubprocessError):
             self.error_json(503, "A helyi képgenerátor nem adott kész képet.")
         finally:
