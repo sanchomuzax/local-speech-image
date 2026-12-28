@@ -1,0 +1,116 @@
+[
+  {
+    "group": "core",
+    "path": "tinyasr/web/tinyasr.wasm",
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/39021c5372df3d311c9968583c60331e03ab097b/web/tinyasr.wasm",
+    "sha256": "feaf674f85b66ff80243397f3c10f103d5eef92ffae277490601ea45af2eb0e7"
+  },
+  {
+    "group": "core",
+    "path": "tinyasr/web/tinyasr-relaxed.wasm",
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/39021c5372df3d311c9968583c60331e03ab097b/web/tinyasr-relaxed.wasm",
+    "sha256": "02f5b68c069a71596817992adfdfeb1657e979b39fdb9463c48ecbef7acf1e1d"
+  },
+  {
+    "group": "core",
+    "path": "tinyasr/web/tinyasr-mt.wasm",
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/39021c5372df3d311c9968583c60331e03ab097b/web/tinyasr-mt.wasm",
+    "sha256": "80207fee72bef4b7302531f47707c33529e33c2d49f2e6cb9b9f227e8c91676e"
+  },
+  {
+    "group": "core",
+    "path": "tinyasr/web/tinyasr-mt-relaxed.wasm",
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/39021c5372df3d311c9968583c60331e03ab097b/web/tinyasr-mt-relaxed.wasm",
+    "sha256": "a129bb4e1eb5beabd3bdf544fc0491c7d3231d2f01aad5d1273eeb960dc4923f"
+  },
+  {
+    "group": "core",
+    "path": "tinyasr/models/hu-fi-et.tzf.gz",
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/39021c5372df3d311c9968583c60331e03ab097b/models/hu-fi-et.tzf.gz",
+    "sha256": "1a9748a89206e1dd0d34111d36e9c26e6ce81118da9258287601adcaaebca353"
+  },
+  {
+    "group": "core",
+    "path": "tinyasr/models/en-ru-uk.tzf.gz",
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/39021c5372df3d311c9968583c60331e03ab097b/models/en-ru-uk.tzf.gz",
+    "sha256": "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53"
+  },
+  {
+    "group": "core",
+    "path": "tinyasr/models/silero_vad.onnx.gz",
+    "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/39021c5372df3d311c9968583c60331e03ab097b/models/silero_vad.onnx.gz",
+    "sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13"
+  },
+  {
+    "group": "translation",
+    "path": "ml/models/hu-en/config.json",
+    "url": "https://huggingface.co/Xenova/opus-mt-hu-en/resolve/c9e8a7617fb4cb4fca3785c5bb22cfe457cde00b/config.json",
+    "sha256": "5a93f022de4c82b858d12df9dfafeff11142c2861cfe5009c420060f9fdf7eb4"
+  },
+  {
+    "group": "translation",
+    "path": "ml/models/hu-en/generation_config.json",
+    "url": "https://huggingface.co/Xenova/opus-mt-hu-en/resolve/c9e8a7617fb4cb4fca3785c5bb22cfe457cde00b/generation_config.json",
+    "sha256": "ef672fbdfe695658b92448bcb8cad696ca550d04f285b6dc6699598280fa1cb6"
+  },
+  {
+    "group": "translation",
+    "path": "ml/models/hu-en/tokenizer_config.json",
+    "url": "https://huggingface.co/Xenova/opus-mt-hu-en/resolve/c9e8a7617fb4cb4fca3785c5bb22cfe457cde00b/tokenizer_config.json",
+    "sha256": "d80cd548bfd503be82aa011c55d4b5d2d315a2b9bf04c6f4078a2da3246ede21"
+  },
+  {
+    "group": "translation",
+    "path": "ml/models/hu-en/tokenizer.json",
+    "url": "https://huggingface.co/Xenova/opus-mt-hu-en/resolve/c9e8a7617fb4cb4fca3785c5bb22cfe457cde00b/tokenizer.json",
+    "sha256": "05467c7d69c3755d66e02b34d58d9643d0b2e7c28d3e761ba6036d7c855326c5"
+  },
+  {
+    "group": "translation",
+    "path": "ml/models/hu-en/onnx/encoder_model_quantized.onnx",
+    "url": "https://huggingface.co/Xenova/opus-mt-hu-en/resolve/c9e8a7617fb4cb4fca3785c5bb22cfe457cde00b/onnx/encoder_model_quantized.onnx",
+    "sha256": "f0dce998a12ce35d4880d5f6ac153807be88bb50691244e512e9605b2cabd6fe"
+  },
+  {
+    "group": "translation",
+    "path": "ml/models/hu-en/onnx/decoder_model_merged_quantized.onnx",
+    "url": "https://huggingface.co/Xenova/opus-mt-hu-en/resolve/c9e8a7617fb4cb4fca3785c5bb22cfe457cde00b/onnx/decoder_model_merged_quantized.onnx",
+    "sha256": "c8d9338328feecf6b21ca74a075a8fa6484c45b2fece2b96d2cf65c4cc7c31dd"
+  },
+  {
+    "group": "translation",
+    "path": "ml/ort-wasm-simd-threaded.jsep.mjs",
+    "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0-dev.20250409-89f8206ba4/dist/ort-wasm-simd-threaded.jsep.mjs",
+    "sha256": "08fb86ec433c78bfb032c5d84a68b8e8e5a8d81268fa39e24314179a5767a5b9"
+  },
+  {
+    "group": "translation",
+    "path": "ml/ort-wasm-simd-threaded.jsep.wasm",
+    "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0-dev.20250409-89f8206ba4/dist/ort-wasm-simd-threaded.jsep.wasm",
+    "sha256": "c46655e8a94afc45338d4cb2b840475f88e5012d524509916e505079c00bfa39"
+  },
+  {
+    "group": "translation",
+    "path": "ml/transformers.web.min.js",
+    "url": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js",
+    "sha256": "aa5002b70e789798da263f5f99c62bd3e8fcd0c119258a493c40c180648365fa"
+  },
+  {
+    "group": "translation",
+    "path": "ml/TRANSFORMERS-LICENSE",
+    "url": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "group": "core",
+    "path": "image/sdxs.gguf",
+    "url": "https://huggingface.co/concedo/sdxs-512-tinySDdistilled-GGUF/resolve/3144d898d61492f8382ffcabec055733fc5b2a0e/sdxs-512-tinySDdistilled_Q8_0.gguf",
+    "sha256": "409ab23582ee074c6b9d5395784fc0741b0599fb9d138686c69087c71678eb6a"
+  },
+  {
+    "group": "android",
+    "path": "image/sd-cli",
+    "url": "https://raw.githubusercontent.com/akleine/sdcpp-on-android/d4aedd5964e72fbdf17add6774c12f17cf9a1648/app/src/main/jniLibs/arm64-v8a/libsd.so",
+    "sha256": "3597ddca570c399df5f4a773b9bff79544693ebf8c1bcbe45c07319013cf6bc4"
+  }
+]

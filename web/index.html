@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hu">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#110c1a">
+<title>Beszédkép</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+  <header>
+    <h1>Beszédkép</h1>
+    <p id="status" role="status">Indításra kész</p>
+  </header>
+  <div class="stage" id="stage">
+    <div class="viewer-actions" id="viewer-actions">
+      <button id="fullscreen" type="button" aria-pressed="false">Teljes képernyő</button>
+    </div>
+    <div class="viewport">
+      <canvas id="scene" aria-hidden="true"></canvas>
+    </div>
+  </div>
+  <section class="panel" id="panel" aria-label="Vezérlés">
+    <p id="theme" hidden><span class="prompt-label" id="prompt-label">Kép promptja</span><span id="prompt-text"></span></p>
+    <p id="transcript" hidden><span class="prompt-label">Felismert beszéd</span><span id="transcript-text"></span></p>
+    <div class="level" aria-hidden="true"><div id="level"></div></div>
+    <div class="actions" id="actions">
+      <select id="language" aria-label="Beszéd nyelve">
+        <option value="hu">Magyar</option>
+        <option value="en">English</option>
+      </select>
+      <button id="start" type="button">Indítás</button>
+      <button id="demo" type="button">Néma bemutató</button>
+      <button id="mute" type="button" aria-pressed="false" hidden>Némítás</button>
+    </div>
+    <details>
+      <summary>Mérés</summary>
+      <output id="metrics">—</output>
+    </details>
+  </section>
+</main>
+<script type="module" src="/app.js"></script>
+</html>
